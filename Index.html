@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Forever & Always 💖</title>
+
+  <!-- Chrisdia Demo Font (local file) -->
+  <style>
+    @font-face {
+      font-family: 'ChrisdiaDemo';
+      src: url('ChrisdiaDemo.ttf') format('truetype');
+    }
+  </style>
+
+  <!-- Fallback font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ff5f9e, #ff8dc7);
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .screen {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: opacity 0.6s ease;
+    }
+
+    .hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* ---------- MAIN CARD ---------- */
+
+    .container {
+      width: 90%;
+      max-width: 420px;
+      background: rgba(255,255,255,0.18);
+      backdrop-filter: blur(12px);
+      padding: 35px 25px;
+      border-radius: 25px;
+      text-align: center;
+      color: white;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+      position: relative;
+    }
+
+    h1 {
+      font-family: 'ChrisdiaDemo', cursive;
+      font-size: 2.8rem;
+      margin-bottom: 30px;
+    }
+
+    .buttons {
+      position: relative;
+      height: 140px;
+      width: 100%;
+    }
+
+    button {
+      padding: 14px 28px;
+      border-radius: 50px;
+      border: none;
+      font-size: 1.1rem;
+      cursor: pointer;
+      position: absolute;
+      transition: transform 0.6s ease;
+    }
+
+    #yesBtn {
+      background: white;
+      color: #ff3b7b;
+      left: 50%;
+      transform: translateX(-120%);
+      font-weight: 500;
+    }
+
+    #noBtn {
+      background: transparent;
+      border: 2px solid white;
+      color: white;
+      left: 50%;
+      transform: translateX(20%);
+    }
+
+    /* ---------- POPUP ---------- */
+
+    .popup {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: 0.4s ease;
+      z-index: 5;
+    }
+
+    .popup.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .popup-content {
+      background: white;
+      padding: 40px 30px;
+      border-radius: 30px;
+      text-align: center;
+      color: #ff3b7b;
+      animation: pop 0.4s ease;
+    }
+
+    .popup-content h2 {
+      font-family: 'ChrisdiaDemo', cursive;
+      font-size: 2.6rem;
+    }
+
+    .popup-content button {
+      margin-top: 20px;
+      background: #ff3b7b;
+      color: white;
+    }
+
+    @keyframes pop {
+      from { transform: scale(0.7); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    /* ---------- FINAL SCREEN ---------- */
+
+    .forever {
+      flex-direction: column;
+      text-align: center;
+      color: white;
+      padding: 30px;
+    }
+
+    .forever h1 {
+      font-family: 'ChrisdiaDemo', cursive;
+      font-size: 3.5rem;
+      margin-bottom: 20px;
+    }
+
+    .forever p {
+      font-size: 1.2rem;
+      max-width: 500px;
+      line-height: 1.6;
+    }
+
+    /* ---------- FLOATING HEARTS ---------- */
+
+    .heart {
+      position: absolute;
+      font-size: 18px;
+      animation: float 6s linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes float {
+      from {
+        transform: translateY(100vh) scale(1);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-10vh) scale(1.4);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- FIRST SCREEN -->
+  <div class="screen" id="screen1">
+    <div class="container" id="card">
+      <h1>Shirin, will you be my Valentine? 💘</h1>
+
+      <div class="buttons">
+        <button id="yesBtn">Yes 💖</button>
+        <button id="noBtn">No 💔</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- POPUP -->
+  <div class="popup" id="popup">
+    <div class="popup-content">
+      <h2>I love you so much ❤️</h2>
+      <p>Be my Valentine forever</p>
+      <button id="continueBtn">Continue 💍</button>
+    </div>
+  </div>
+
+  <!-- FINAL SCREEN -->
+  <div class="screen forever hidden" id="screen2">
+    <h1>Forever & Always 💖</h1>
+    <p>
+      No matter where life takes us,  
+      my heart chooses you — today, tomorrow,  
+      and for the rest of my forever.  
+      <br><br>
+      This is just the beginning of us 💍
+    </p>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const card = document.getElementById("card");
+    const popup = document.getElementById("popup");
+    const continueBtn = document.getElementById("continueBtn");
+    const screen1 = document.getElementById("screen1");
+    const screen2 = document.getElementById("screen2");
+
+    let yesScale = 1;
+
+    function playfulMove() {
+      const cardRect = card.getBoundingClientRect();
+      const btnRect = noBtn.getBoundingClientRect();
+
+      const maxX = cardRect.width - btnRect.width - 20;
+      const maxY = cardRect.height - btnRect.height - 20;
+
+      const x = Math.random() * maxX;
+      const y = Math.random() * maxY;
+
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+
+      yesScale += 0.12;
+      yesBtn.style.transform = `translateX(-120%) scale(${yesScale})`;
+    }
+
+    noBtn.addEventListener("mouseenter", playfulMove);
+    noBtn.addEventListener("touchstart", (e) => {
+      e.preventDefault();
+      playfulMove();
+    });
+
+    yesBtn.addEventListener("click", () => {
+      popup.classList.add("active");
+    });
+
+    continueBtn.addEventListener("click", () => {
+      popup.classList.remove("active");
+      screen1.classList.add("hidden");
+      screen2.classList.remove("hidden");
+    });
+
+    // Floating hearts
+    setInterval(() => {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = "❤️";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = 4 + Math.random() * 3 + "s";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 7000);
+    }, 450);
+  </script>
+
+</body>
+</html>
